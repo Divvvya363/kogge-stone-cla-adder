@@ -1,0 +1,17 @@
+* SPICE3 file created from load_inverter_magic.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 out input vdd vdd pfet w=80 l=2
++  ad=400 pd=170 as=400 ps=170
+M1001 out input gnd Gnd nfet w=40 l=2
++  ad=200 pd=90 as=200 ps=90
+C0 gnd input 0.02fF
+C1 input out 0.05fF
+C2 out vdd 0.95fF
+C3 input vdd 0.08fF
+C4 gnd out 0.41fF
+C5 gnd Gnd 0.14fF
+C6 out Gnd 0.14fF
+C7 input Gnd 0.19fF
+C8 vdd Gnd 2.62fF

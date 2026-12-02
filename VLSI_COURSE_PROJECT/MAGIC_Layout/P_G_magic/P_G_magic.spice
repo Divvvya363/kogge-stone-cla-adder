@@ -1,0 +1,66 @@
+* SPICE3 file created from P_G_magic.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 P_out inp_b a_n1_n3# Gnd nfet w=4 l=2
++  ad=40 pd=28 as=40 ps=36
+M1001 G_out a_n89_60# gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=100 ps=70
+M1002 inp_b a_n1_n3# P_out Gnd nfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+M1003 a_n1_n3# inp_a gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 a_n89_60# inp_b a_n77_n5# Gnd nfet w=12 l=2
++  ad=60 pd=34 as=120 ps=44
+M1005 a_n77_n5# inp_a a_n89_n5# Gnd nfet w=12 l=2
++  ad=0 pd=0 as=120 ps=44
+M1006 P_out inp_b inp_a vdd pfet w=8 l=2
++  ad=80 pd=36 as=40 ps=26
+M1007 G_out a_n89_60# vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=120 ps=88
+M1008 a_n89_n5# clk gnd Gnd nfet w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 vdd G_out a_n89_60# vdd pfet w=4 l=4
++  ad=0 pd=0 as=40 ps=28
+M1010 inp_b inp_a P_out vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1011 a_n1_n3# inp_a vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1012 a_n89_60# clk vdd vdd pfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 vdd a_n1_n3# 0.14fF
+C1 inp_a P_out 0.42fF
+C2 inp_b a_n1_n3# 0.31fF
+C3 vdd G_out 0.24fF
+C4 inp_b gnd 0.01fF
+C5 inp_a a_n89_n5# 0.05fF
+C6 G_out inp_b 0.10fF
+C7 vdd clk 0.06fF
+C8 a_n89_60# gnd 0.03fF
+C9 a_n89_60# G_out 0.15fF
+C10 a_n1_n3# P_out 0.31fF
+C11 gnd P_out 0.02fF
+C12 vdd inp_b 0.11fF
+C13 inp_a a_n1_n3# 0.17fF
+C14 gnd a_n89_n5# 0.03fF
+C15 G_out inp_a 0.10fF
+C16 a_n89_60# vdd 0.15fF
+C17 clk inp_a 0.06fF
+C18 a_n89_60# inp_b 0.22fF
+C19 vdd P_out 0.05fF
+C20 gnd a_n1_n3# 0.09fF
+C21 inp_b P_out 0.17fF
+C22 vdd inp_a 0.20fF
+C23 G_out gnd 0.04fF
+C24 inp_a inp_b 0.51fF
+C25 clk gnd 0.05fF
+C26 a_n89_60# inp_a 0.27fF
+C27 P_out Gnd 0.13fF
+C28 a_n89_n5# Gnd 0.01fF
+C29 gnd Gnd 0.44fF
+C30 inp_b Gnd 0.86fF
+C31 inp_a Gnd 1.21fF
+C32 G_out Gnd 0.75fF
+C33 clk Gnd 0.36fF
+C34 a_n89_60# Gnd 1.11fF
+C35 vdd Gnd 5.03fF

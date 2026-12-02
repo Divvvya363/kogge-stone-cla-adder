@@ -1,0 +1,37 @@
+V Divya Prasheetha 2025112016
+.include "TSMC_180nm.txt"
+.param l=0.09u
+.param w=0.36u
+.global gnd
+VDD Vdd gnd 1.8
+VA A gnd pulse 0 1.8 0ns 0.1ns 0.1ns 10ns 20ns
+VB B gnd pulse 0 1.8 0ns 0.1ns 0.1ns 20ns 40ns
+M1 A_not A Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M2 A_not A gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M3 B_not B A Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w} 
+M4 B_not B A_not gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M5 B A B_not Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M6 B A_not B_not gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+
+ CLoad B_not gnd 10fF
+
+ .control
+  
+  tran 10ps 80ns 
+  plot v(A) (v(B)+2) (v(B_not)+4)
+
+  .endc 
+ 
+

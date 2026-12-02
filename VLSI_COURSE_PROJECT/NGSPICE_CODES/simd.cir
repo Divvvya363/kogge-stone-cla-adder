@@ -1,0 +1,285 @@
+V Divya Prasheetha 2025112016
+.include "TSMC_180nm.txt"
+.param l=0.09u
+.param w=0.36u
+.param VDD_VAL = 1.8
+.param T       = 2.0n
+.param Thalf   = {T/2}
+.param Trf     = 50p
+.param a3v     = 1.8
+.global gnd
+VDD Vdd gnd {VDD_VAL}
+
+Vclk1 clk1 0 PULSE(0 {VDD_VAL} 1n {Trf} {Trf} {Thalf - Trf} {T})
+
+Va0 a0_in 0 1.8
+Va1 a1_in 0 1.8
+Va2 a2_in 0 1.8
+Va3 a3_in 0 1.8
+Va4 a4_in 0 0
+Va5 a5_in 0 0
+Va6 a6_in 0 0
+Va7 a7_in 0 0
+Vb0 b0_in 0 0
+Vb1 b1_in 0 0
+Vb2 b2_in 0 0
+Vb3 b3_in 0 0
+Vb4 b4_in 0 0
+Vb5 b5_in 0 0
+Vb6 b6_in 0 0
+Vb7 b7_in 0 0
+Vcin0 cin0_in 0 0
+
+
+
+
+.subckt dff input clk out Vdd gnd
+M1 D1 input  Vdd Vdd CMOSP W={4*w} L={2*l} 
+  + AS={5*4*w*l} PS={10*l+2*4*w}
+  +  AD={5*4*w*l} PD={10*l+2*4*w}
+M2 A clk D1 Vdd CMOSP W={4*w} L={2*l} 
+  + AS={5*4*w*l} PS={10*l+2*4*w}
+  +  AD={5*4*w*l} PD={10*l+2*4*w}
+M3 A input gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+M4 B clk Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M5 B A S1 gnd CMOSN W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M6 S1 clk gnd gnd CMOSN W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M7 C B Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M8 C clk S3 gnd CMOSN W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M9 S3 B gnd gnd CMOSN W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M10 out C Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M11 out C gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+
+.ends dff   
+
+.subckt P_G A B clk P G Vdd gnd
+M1 A_not A Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M2 A_not A gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M3 P B A Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w} 
+M4 P B A_not gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M5 B A P Vdd CMOSP W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+M6 B A_not P gnd CMOSN W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M7 G_not clk Vdd Vdd CMOSP W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+M8 G_not A S1 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M9 S1 B S2 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M10 S2 clk gnd gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}
+
+M11 G G_not Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M12 G G_not gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M13 G_not G Vdd vdd CMOSP  W={0.5*w} L={2*l}
+  + AS={5*0.5*w*l} PS={10*l+2*0.5*w}
+  +  AD={5*0.5*w*l} PD={10*l+2*0.5*w}  
+.ends P_G
+
+.subckt and_or A B C clk Y Vdd gnd
+M1 Y_not clk Vdd Vdd CMOSP W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+M2 Y_not A S1 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M3 S1 B S2 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M4 Y_not C S2 gnd CMOSN W={1.5*w} L={2*l}
+  + AS={5*1.5*w*l} PS={10*l+2*1.5*w}
+  +  AD={5*1.5*w*l} PD={10*l+2*1.5*w}
+M5 S2 clk gnd gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M6 Y Y_not Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M7 Y Y_not gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M8 Y_not Y Vdd Vdd CMOSP W={0.5*w} L={2*l}
+  + AS={5*0.5*w*l} PS={10*l+2*0.5*w}
+  +  AD={5*0.5*w*l} PD={10*l+2*0.5*w}  
+.ends and_or
+
+.subckt and2 A B clk Y Vdd gnd
+
+M1 Y_not clk Vdd Vdd CMOSP W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+M2 Y_not A S1 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}  
+M3 S1 B S2 gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}    
+M4 S2 clk gnd gnd CMOSN W={3*w} L={2*l}
+  + AS={5*3*w*l} PS={10*l+2*3*w}
+  +  AD={5*3*w*l} PD={10*l+2*3*w}
+M5 Y Y_not Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M6 Y Y_not gnd gnd CMOSN  W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w} 
+M7 Y_not Y Vdd Vdd CMOSP W={0.5*w} L={2*l}
+  + AS={5*0.5*w*l} PS={10*l+2*0.5*w}
+  +  AD={5*0.5*w*l} PD={10*l+2*0.5*w}  
+ .ends and2
+
+.subckt xor A B Y Vdd gnd
+M1 A_not A Vdd Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M2 A_not A gnd gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M3 Y B A Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w} 
+M4 Y B A_not gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}  
+M5 B A Y Vdd CMOSP W={2*w} L={2*l}
+  + AS={5*2*w*l} PS={10*l+2*2*w}
+  +  AD={5*2*w*l} PD={10*l+2*2*w}
+M6 B A_not Y gnd CMOSN W={w} L={2*l}
+  + AS={5*w*l} PS={10*l+2*w}
+  +  AD={5*w*l} PD={10*l+2*w}
+.ends xor  
+
+.subckt carry_gate cout0 simd cin1 Vdd gnd
+Mp1 simd_b simd Vdd Vdd CMOSP W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mn1 simd_b simd gnd gnd CMOSN W={w} L={2*l}
++ AS={5*w*l} PS={10*l+2*w} AD={5*w*l} PD={10*l+2*w}
+Mp2 nd cout0 Vdd Vdd CMOSP W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mp3 nd simd_b Vdd Vdd CMOSP W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mn2 nd cout0 x gnd CMOSN W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mn3 x simd_b gnd gnd CMOSN W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mp4 cin1 nd Vdd Vdd CMOSP W={2*w} L={2*l}
++ AS={5*2*w*l} PS={10*l+2*2*w} AD={5*2*w*l} PD={10*l+2*2*w}
+Mn4 cin1 nd gnd gnd CMOSN W={w} L={2*l}
++ AS={5*w*l} PS={10*l+2*w} AD={5*w*l} PD={10*l+2*w}
+.ends carry_gate
+
+.subckt clk_inv in out Vdd gnd
+Mp out in Vdd Vdd CMOSP W={12*w} L={2*l}
+  + AS={5*12*w*l} PS={10*l+2*12*w}
+  + AD={5*12*w*l} PD={10*l+2*12*w}
+Mn out in gnd gnd CMOSN W={6*w} L={2*l}
+  + AS={5*6*w*l} PS={10*l+2*6*w}
+  + AD={5*6*w*l} PD={10*l+2*6*w}
+.ends clk_inv
+
+.subckt load_inv in out Vdd gnd
+
+  Mp out in Vdd Vdd CMOSP W={20*l} L={2*l} 
+  + AS={5*20*l*l} PS={10*l+2*20*l}
+  + AD={5*20*l*l} PD={10*l+2*20*l}
+  Mn out in gnd gnd CMOSN W={10*l} L={2*l}
+  +AS={5*10*l*l} PS={10*l+2*10*l}
+  +AD={5*10*l*l} PD={10*l+2*10*l}
+  .ends load_inv
+
+
+
+.subckt cla4 a0 a1 a2 a3 b0 b1 b2 b3 cin clk1 s0 s1 s2 s3 cout s4r Vdd gnd
+XCLK_INV clk1 clk Vdd gnd clk_inv
+XA0 a0 clk1 a0n Vdd gnd dff
+XA1 a1 clk1 a1n Vdd gnd dff
+XA2 a2 clk1 a2n Vdd gnd dff
+XA3 a3 clk1 a3n Vdd gnd dff
+
+XB0 b0 clk1 b0n Vdd gnd dff
+XB1 b1 clk1 b1n Vdd gnd dff
+XB2 b2 clk1 b2n Vdd gnd dff
+XB3 b3 clk1 b3n Vdd gnd dff
+
+
+
+XPG0 a0n b0n clk p0 g0 Vdd gnd P_G
+XPG1 a1n b1n clk p1 g1 Vdd gnd P_G
+XPG2 a2n b2n clk p2 g2 Vdd gnd P_G
+XPG3 a3n b3n clk p3 g3 Vdd gnd P_G
+
+Xc0 p0 cin g0 clk c0 Vdd gnd and_or
+Xbox1 p1 c0 g1 clk c1 Vdd gnd and_or 
+Xbox2 p2 g1 g2 clk g2_1 Vdd gnd and_or
+Xbox3 p3 g2 g3 clk g3_2 Vdd gnd and_or
+Xbox4 c1 p2 g2_1 clk c2 Vdd gnd and_or 
+
+Xand p2 p3 clk p2_p3 Vdd gnd and2
+
+
+XXOR_S0 p0 cin s0r Vdd gnd xor
+XXOR1 p1 c0 s1r Vdd gnd xor
+XXOR2 p2 c1 s2r Vdd gnd xor
+XXOR_S3 p3 c2 s3r Vdd gnd xor
+Xbox5 c1 p2_p3 g3_2 clk s4r Vdd gnd and_or
+
+XDFF_S0 s0r clk1 s0 Vdd gnd dff
+XDFF_S1 s1r clk1 s1   Vdd gnd dff
+XDFF_S2 s2r clk1 s2   Vdd gnd dff
+XDFF_S3 s3r clk1 s3   Vdd gnd dff
+XDFF_S4 s4r clk1 cout Vdd gnd dff
+
+XINV_L0 s0 sum0_inv_out Vdd gnd load_inv
+XINV_L1 s1 sum1_inv_out Vdd gnd load_inv
+XINV_L2 s2 sum2_inv_out Vdd gnd load_inv
+XINV_L3 s3 sum3_inv_out Vdd gnd load_inv
+XINV_L4 cout cout_inv_out Vdd gnd load_inv
+
+.ends cla4
+Xcla0 a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in cin0_in clk1 s0 s1 s2 s3 cout0 c0raw Vdd gnd cla4
+Xgate c0raw simd cin1 Vdd gnd carry_gate
+Xcla1 a4_in a5_in a6_in a7_in b4_in b5_in b6_in b7_in cin1 clk1 s4 s5 s6 s7 cout1 c1raw Vdd gnd cla4
+Vsimd simd gnd PULSE(0 1.8 {4*T} 50p 50p {4*T} {8*T})
+.tran 2p {8*T}
+.control
+run
+plot v(simd) v(cout0)+2 v(cin1)+4 v(s4)+6 v(cout1)+8 
+.endc
+.end

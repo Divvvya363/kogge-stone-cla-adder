@@ -1,0 +1,37 @@
+
+.include "TSMC_180nm.txt"
+.include "cla_full.spice"
+
+.param VDD_VAL = 1.8
+.param Trf     = 50p
+.param T_CLK = 2n
+.param TPD   = 854p
+Vdd vdd 0 DC {VDD_VAL}
+
+Vclk clk 0 PULSE(0 {VDD_VAL} {T_CLK/2} {Trf} {Trf} {T_CLK/2-Trf} {T_CLK})
+
+Va0 a0 0 DC {VDD_VAL}
+Va1 a1 0 DC {VDD_VAL}
+Va2 a2 0 DC {VDD_VAL}
+Va3 a3 0 DC {VDD_VAL}
+Vcin cin 0 DC 0
+
+
+
+Vb0 b0 0 PULSE(0 {VDD_VAL} {T_CLK} {Trf} {Trf} {T_CLK-Trf} {2*T_CLK})
+Vb1 b1 0 DC 0
+Vb2 b2 0 DC 0
+Vb3 b3 0 DC 0
+
+.tran 1p {14*T_CLK}
+
+.measure tran I_avg AVG i(Vdd) FROM={3*T_CLK} TO={13*T_CLK}
+.measure tran P_avg PARAM='-VDD_VAL*I_avg'
+.measure tran PDP   PARAM='P_avg*TPD'
+
+.control
+  run
+  plot -i(Vdd)*1e3 title "Post-Layout I_VDD(t) at f_max = 588 MHz"
+  plot v(clk) v(dff_s3/Q)+2 v(dff_cout/Q)+4
+.endc
+.end

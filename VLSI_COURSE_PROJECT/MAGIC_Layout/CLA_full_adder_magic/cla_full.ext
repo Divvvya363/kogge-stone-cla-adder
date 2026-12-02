@@ -1,0 +1,538 @@
+timestamp 1796146970
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use dff_magic dff_s0 1 0 323 0 1 84
+use dff_magic dff_s1 1 0 496 0 1 85
+use load_inverter_magic load_s0 1 0 433 0 1 -129
+use dff_magic dff_s2 1 0 661 0 1 85
+use load_inverter_magic load_s1 1 0 589 0 1 -129
+use load_inverter_magic load_s2 1 0 753 0 1 -129
+use dff_magic dff_cout 1 0 1004 0 1 87
+use load_inverter_magic load_s3 1 0 919 0 1 -128
+use dff_magic dff_s3 1 0 831 0 1 86
+use load_inverter_magic load_cout 1 0 1054 0 1 -129
+use dff_magic a1 1 0 245 0 1 857
+use dff_magic dff_cin 1 0 68 0 1 855
+use dff_magic dff_a2 1 0 436 0 1 858
+use dff_magic a3 1 0 668 0 1 859
+use dff_magic b1 1 0 243 0 1 979
+use dff_magic dff_b0 1 0 71 0 1 1104
+use dff_magic dff_a0 1 0 71 0 1 979
+use dff_magic dff_b2 1 0 438 0 1 982
+use dff_magic b3 1 0 667 0 1 984
+use cla_top cla_top_0 1 0 159 0 1 656
+node "m2_625_829#" 0 141.876 625 829 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m2_393_828#" 0 141.876 393 828 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m2_202_827#" 0 141.876 202 827 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m2_25_825#" 0 141.876 25 825 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m2_624_954#" 0 141.876 624 954 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m2_395_952#" 0 141.876 395 952 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 26 0 0 0 0 0 0 0 0
+node "m1_450_n83#" 5 1131.66 450 -83 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1565 636 0 0 0 0 0 0 0 0 0 0
+node "m1_419_n83#" 0 78.1065 419 -83 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 95 48 0 0 0 0 0 0 0 0 0 0
+node "m1_771_n83#" 6 1635.91 771 -83 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2400 876 0 0 0 0 0 0 0 0 0 0
+node "m1_460_n14#" 10 2239.59 460 -14 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3112 1254 0 0 0 0 0 0 0 0 0 0
+node "m1_0_n33#" 8 1744.43 0 -33 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2420 978 0 0 0 0 0 0 0 0 0 0
+node "m1_1074_35#" 1 112.579 1074 35 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 128 72 0 0 0 0 0 0 0 0 0 0
+node "m1_904_34#" 2 328.241 904 34 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 392 204 0 0 0 0 0 0 0 0 0 0
+node "m1_731_33#" 2 328.241 731 33 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 392 204 0 0 0 0 0 0 0 0 0 0
+node "m1_570_33#" 2 328.241 570 33 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 392 204 0 0 0 0 0 0 0 0 0 0
+node "m1_391_32#" 1 301.024 391 32 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 401 174 0 0 0 0 0 0 0 0 0 0
+node "m1_894_67#" 3 444.346 894 67 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 183 100 61 44 626 260 0 0 0 0 0 0
+node "m1_724_67#" 3 409.346 724 67 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 199 108 50 40 620 258 0 0 0 0 0 0
+node "m1_559_65#" 3 436.796 559 65 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220 108 50 40 615 256 0 0 0 0 0 0
+node "m1_386_67#" 4 476.1 386 67 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 282 144 50 40 620 258 0 0 0 0 0 0
+node "m1_1042_n53#" 5 769.149 1042 -53 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 357 200 105 82 660 284 0 0 0 0 0 0
+node "m1_886_121#" 2 390.325 886 121 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 468 242 0 0 0 0 0 0 0 0 0 0
+node "m1_716_120#" 2 385.024 716 120 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 521 220 0 0 0 0 0 0 0 0 0 0
+node "m1_551_120#" 2 344.579 551 120 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 412 214 0 0 0 0 0 0 0 0 0 0
+node "m1_378_119#" 2 370.72 378 119 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 444 230 0 0 0 0 0 0 0 0 0 0
+node "m1_n2_122#" 5 1149.57 -2 122 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1590 646 0 0 0 0 0 0 0 0 0 0
+node "m1_816_87#" 6 1822.64 816 87 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 660 294 755 322 0 0 0 0 0 0
+node "m1_636_227#" 5 1384.54 636 227 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 465 216 755 322 0 0 0 0 0 0
+node "m1_425_227#" 4 1044.92 425 227 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 55 42 335 154 735 304 0 0 0 0 0 0
+node "m1_241_229#" 5 1148.34 241 229 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 255 132 291 156 867 332 0 0 0 0 0 0
+node "m1_861_370#" 8 951.411 861 370 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 567 298 55 42 1435 584 0 0 0 0 0 0
+node "m1_1067_513#" 0 142.105 1067 513 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 55 32 30 22 30 22 0 0 0 0 0 0
+node "m1_734_807#" 7 1213.76 734 807 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1476 746 0 0 0 0 0 0 0 0 0 0
+node "m1_511_806#" 3 445.874 511 806 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 536 276 0 0 0 0 0 0 0 0 0 0
+node "m1_321_805#" 2 305.368 321 805 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 364 190 0 0 0 0 0 0 0 0 0 0
+node "m1_145_803#" 3 444.502 145 803 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 538 274 0 0 0 0 0 0 0 0 0 0
+node "m1_731_843#" 4 843.236 731 843 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 125 70 230 112 745 308 0 0 0 0 0 0
+node "m1_499_842#" 5 916.59 499 842 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 285 124 225 110 602 308 0 0 0 0 0 0
+node "m1_308_841#" 4 879.597 308 841 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 157 86 235 114 740 306 0 0 0 0 0 0
+node "m1_131_839#" 6 762.423 131 839 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 45 28 155 82 1575 640 0 0 0 0 0 0
+node "a3" 0 31.521 653 860 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "a2" 0 31.521 421 859 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "a1" 0 31.521 230 858 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "cin" 0 31.521 53 856 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "m1_491_893#" 4 592.916 491 893 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 716 366 0 0 0 0 0 0 0 0 0 0
+node "m1_300_892#" 3 437.661 300 892 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 510 276 0 0 0 0 0 0 0 0 0 0
+node "m1_119_890#" 2 400.128 119 890 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 480 248 0 0 0 0 0 0 0 0 0 0
+node "m1_3_894#" 1 184.466 3 894 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 216 116 0 0 0 0 0 0 0 0 0 0
+node "m1_741_932#" 7 1200.69 741 932 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1460 738 0 0 0 0 0 0 0 0 0 0
+node "m1_514_930#" 3 432.804 514 930 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 520 268 0 0 0 0 0 0 0 0 0 0
+node "m1_147_927#" 1 240.016 147 927 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 284 150 0 0 0 0 0 0 0 0 0 0
+node "m1_320_927#" 2 318.438 320 927 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 380 198 0 0 0 0 0 0 0 0 0 0
+node "m1_730_968#" 8 955.696 730 968 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 445 208 100 80 1440 596 0 0 0 0 0 0
+node "m1_501_965#" 9 1025.69 501 965 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 563 270 105 82 1242 594 0 0 0 0 0 0
+node "m1_306_962#" 7 1114.09 306 962 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 265 140 225 120 1415 586 0 0 0 0 0 0
+node "m1_134_964#" 5 794.013 134 964 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 85 50 175 90 1350 550 0 0 0 0 0 0
+node "b3" 0 31.521 652 985 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "b2" 0 31.521 423 983 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "b1" 0 31.521 228 980 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "a0" 0 31.521 56 980 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "m1_493_1017#" 3 556.973 493 1017 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 672 344 0 0 0 0 0 0 0 0 0 0
+node "m1_298_1014#" 3 484.029 298 1014 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 587 298 0 0 0 0 0 0 0 0 0 0
+node "m1_126_1014#" 2 418.993 126 1014 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 508 258 0 0 0 0 0 0 0 0 0 0
+node "m1_146_1052#" 20 3354.04 146 1052 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4096 2056 0 0 0 0 0 0 0 0 0 0
+node "m1_134_1088#" 9 1075.06 134 1088 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 166 98 190 106 2045 838 0 0 0 0 0 0
+node "b0" 0 31.521 56 1105 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 22 0 0 0 0 0 0 0 0 0 0
+node "m1_0_993#" 5 951.039 0 993 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1247 556 0 0 0 0 0 0 0 0 0 0
+node "gnd" 25 569.935 45 645 ndc 80 42 0 0 0 0 0 0 0 0 0 0 0 0 758 366 0 0 0 0 0 0 0 0 0 0
+node "out" 73 461.166 52 645 ndif 80 42 160 74 0 0 0 0 0 0 0 0 0 0 760 388 0 0 0 0 0 0 0 0 0 0
+node "input" 361 10236.1 46 668 pc 0 0 0 0 0 0 0 0 0 0 172 168 0 0 7803 3160 885 604 9475 3612 0 0 0 0 0 0
+equiv "input" "clk"
+node "vdd" 2175 1631.22 39 673 nw 16 16 160 74 1425 164 0 0 0 0 0 0 0 0 546 244 0 0 0 0 0 0 0 0 0 0
+cap "m1_147_927#" "m1_134_1088#" 60.588
+cap "m1_514_930#" "m1_501_965#" 53.6544
+cap "m1_134_1088#" "m1_145_803#" 60.588
+cap "m1_119_890#" "m1_134_1088#" 60.588
+cap "input" "out" 54.984
+cap "input" "m1_147_927#" 67.5216
+cap "input" "m1_904_34#" 67.5216
+cap "m1_119_890#" "input" 338.878
+cap "input" "m1_570_33#" 60.588
+cap "m1_460_n14#" "m1_724_67#" 67.635
+cap "m1_147_927#" "m1_134_964#" 60.588
+cap "m1_499_842#" "m1_511_806#" 53.6544
+cap "m1_134_964#" "m1_145_803#" 60.588
+cap "m1_320_927#" "input" 67.5216
+cap "m1_300_892#" "m1_306_962#" 60.588
+cap "m1_119_890#" "m1_134_964#" 60.588
+cap "m1_731_33#" "m1_724_67#" 60.588
+cap "input" "m1_3_894#" 67.5216
+cap "m1_241_229#" "m1_n2_122#" 67.635
+cap "m1_741_932#" "m1_730_968#" 60.588
+cap "m1_460_n14#" "m1_894_67#" 67.635
+cap "input" "m1_724_67#" 67.635
+cap "input" "gnd" 23.5646
+cap "m1_570_33#" "m1_559_65#" 60.588
+cap "m1_308_841#" "m1_321_805#" 60.588
+cap "input" "m1_306_962#" 67.635
+cap "input" "m1_386_67#" 67.635
+cap "input" "vdd" 149.835
+cap "m1_501_965#" "m1_511_806#" 53.6544
+cap "m1_734_807#" "m1_731_843#" 60.588
+cap "input" "m1_300_892#" 389.722
+cap "input" "m1_894_67#" 67.635
+cap "m1_636_227#" "m1_551_120#" 53.6544
+cap "m2_25_825#" "input" 83.916
+cap "m1_886_121#" "m1_861_370#" 60.588
+cap "input" "m1_134_1088#" 67.635
+cap "input" "m1_731_33#" 60.588
+cap "m1_321_805#" "m1_306_962#" 60.588
+cap "m1_146_1052#" "m1_134_1088#" 60.588
+cap "m1_131_839#" "out" 60.588
+cap "m1_491_893#" "input" 60.588
+cap "m1_425_227#" "m1_378_119#" 46.7208
+cap "m1_716_120#" "m1_816_87#" 39.447
+cap "m1_126_1014#" "m1_134_1088#" 60.588
+cap "m1_386_67#" "m1_391_32#" 67.635
+cap "gnd" "out" 194.408
+cap "m1_460_n14#" "m1_559_65#" 67.635
+cap "input" "m1_134_964#" 67.635
+cap "input" "m1_n2_122#" 67.635
+cap "m1_491_893#" "m1_501_965#" 53.6544
+cap "out" "vdd" 409.468
+cap "m1_0_n33#" "m1_386_67#" 67.635
+cap "m1_460_n14#" "m1_1042_n53#" 67.635
+cap "input" "m1_0_993#" 67.5216
+cap "input" "m1_501_965#" 60.588
+cap "input" "m1_514_930#" 60.588
+cap "m1_0_n33#" "m1_460_n14#" 41.238
+cap "m1_1074_35#" "m1_1042_n53#" 60.588
+cap "input" "m1_559_65#" 67.635
+cap "m1_320_927#" "m1_306_962#" 60.588
+cap "m1_734_807#" "m1_730_968#" 60.588
+cap "m1_131_839#" "gnd" 60.588
+cap "input" "m1_391_32#" 67.635
+cap "m1_904_34#" "m1_894_67#" 60.588
+fet nfet 50 645 51 646 32 36 "Gnd!" "input" 4 0 "gnd" 16 0 "out" 16 0
+fet pfet 50 680 51 681 64 68 "vdd" "input" 4 0 "vdd" 32 0 "out" 32 0
+subcap "m1_450_n83#" -807.388
+subcap "m1_460_n14#" -865.986
+cap "load_s0/input" "load_s0/out" 5.89114
+cap "load_s0/vdd" "load_s0/input" -1.42109e-14
+cap "load_s0/gnd" "load_s0/input" 0.981857
+cap "load_s1/input" "load_s1/vdd" 5.89114
+cap "load_s1/input" "load_s1/out" 2.94557
+cap "load_s1/input" "load_s1/out" 2.94557
+subcap "m1_771_n83#" -1231.87
+cap "load_s2/out" "load_s2/input" 5.89114
+cap "load_s2/out" "load_s2/gnd" 11.7823
+cap "load_s2/vdd" "load_s2/input" 5.89114
+cap "load_s3/gnd" "load_s3/input" 0.981857
+cap "load_s3/vdd" "load_s3/input" -1.42109e-14
+cap "load_s3/out" "load_s3/input" 5.89114
+subcap "m1_1042_n53#" -50.1728
+cap "load_cout/out" "load_cout/gnd" 23.5646
+cap "load_cout/input" "load_cout/vdd" -1.42109e-14
+subcap "m1_n2_122#" -1012.35
+cap "dff_s0/node_a" "dff_s0/clk" 83.916
+cap "m1_n2_122#" "dff_s0/node_a" 11.7823
+subcap "m1_386_67#" -279.304
+cap "dff_s0/vdd" "dff_s0/D" 64.8312
+cap "dff_s1/clk" "dff_s0/gnd" -1.42109e-14
+cap "dff_s1/vdd" "dff_s1/node_a" -7.10543e-15
+cap "dff_s0/Q" "dff_s0/gnd" -1.42109e-14
+cap "dff_s1/D" "dff_s1/vdd" 56.5926
+cap "dff_s1/D" "dff_s1/vdd" 4.209
+cap "dff_s1/clk" "dff_s1/node_a" 83.916
+cap "dff_s1/vdd" "dff_s1/clk" -1.42109e-14
+subcap "m1_570_33#" -13.248
+subcap "m1_559_65#" -65.7399
+cap "dff_s2/vdd" "dff_s2/D" 56.5926
+cap "dff_s2/clk" "dff_s2/node_a" 73.737
+cap "dff_s2/vdd" "dff_s2/D" 4.209
+subcap "m1_724_67#" -31.6338
+cap "dff_s3/clk" "dff_s3/node_a" 83.916
+subcap "m1_894_67#" -273.691
+subcap "m1_816_87#" -1396.54
+cap "dff_s3/D" "dff_s3/vdd" 3.978
+cap "dff_s3/node_a" "dff_s3/clk" 45.36
+cap "dff_s3/D" "dff_s3/vdd" 52.794
+subcap "m1_894_67#" -181.962
+cap "dff_cout/vdd" "dff_cout/D" 3.747
+cap "dff_cout/vdd" "dff_cout/D" 48.9954
+cap "dff_cout/gnd" "dff_cout/clk" -1.42109e-14
+cap "dff_cout/node_a" "dff_cout/clk" 94.095
+subcap "m1_n2_122#" -455.8
+cap "dff_s0/node_a" "m1_n2_122#" 54.984
+cap "m1_241_229#" "cla_top_0/XORS0/gnd" 74.682
+cap "dff_s0/vdd" "m1_n2_122#" 36.0867
+cap "dff_s0/clk" "m1_n2_122#" 37.233
+cap "m1_241_229#" "dff_s0/D" 3.248
+cap "m1_241_229#" "dff_s0/vdd" 15.1452
+cap "dff_s0/D" "dff_s0/vdd" 37.233
+cap "cla_top_0/XOR0/gnd" "m1_425_227#" 67.635
+cap "dff_s1/vdd" "m1_425_227#" 34.6746
+cap "dff_s1/D" "m1_425_227#" 4.176
+cap "dff_s1/vdd" "dff_s1/D" 24.12
+cap "dff_s1/vdd" "dff_s0/vdd" -5.1186
+cap "dff_s1/vdd" "dff_s1/node_a" 41.238
+cap "dff_s1/vdd" "dff_s1/clk" 24.12
+cap "m1_425_227#" "dff_s1/vdd" 2.363
+cap "dff_s1/vdd" "dff_s1/vdd" 50.8896
+cap "dff_s2/vdd" "m1_636_227#" 30.104
+cap "dff_s2/vdd" "dff_s2/D" 24.12
+cap "dff_s2/vdd" "dff_s2/clk" 24.12
+cap "cla_top_0/XOR1/gnd" "m1_636_227#" 60.588
+cap "dff_s2/vdd" "dff_s2/node_a" 41.238
+cap "m1_636_227#" "dff_s2/D" 4.176
+cap "dff_s3/vdd" "dff_s2/vdd" 18.0705
+cap "dff_s3/node_a" "dff_s2/vdd" 13.746
+cap "dff_s3/vdd" "dff_s3/D" 37.233
+cap "dff_s3/vdd" "dff_s3/clk" 37.233
+cap "cla_top_0/XOR2/gnd" "m1_816_87#" 67.635
+cap "dff_s3/D" "m1_816_87#" 4.176
+cap "dff_s3/vdd" "m1_816_87#" 48.3834
+cap "dff_s3/vdd" "dff_s3/node_a" 41.238
+cap "m1_861_370#" "cla_top_0/GND" 67.635
+cap "dff_cout/clk" "dff_cout/vdd" 24.12
+cap "m1_861_370#" "dff_cout/vdd" 28.4046
+cap "dff_cout/vdd" "dff_cout/node_a" 41.238
+cap "m1_861_370#" "dff_cout/vdd" 2.825
+cap "m1_861_370#" "dff_cout/D" 5.104
+cap "dff_cout/vdd" "dff_cout/vdd" 50.8896
+cap "dff_cout/vdd" "dff_s3/vdd" 10.479
+cap "dff_cout/vdd" "dff_cout/D" 24.12
+cap "cla_top_0/vdd" "input" 67.635
+subcap "m1_241_229#" -866.773
+cap "cla_top_0/XORS0/inp_b" "cla_top_0/XORS0/out" 155.865
+cap "cla_top_0/XORS0/inp_a" "cla_top_0/XORS0/out" 40.402
+cap "cla_top_0/XORS0/out" "cla_top_0/XORS0/vdd" 184.36
+subcap "m1_425_227#" -541.987
+cap "cla_top_0/XOR0/out" "cla_top_0/XOR0/inp_b" 155.865
+cap "cla_top_0/XOR0/out" "cla_top_0/XOR0/inp_a" 40.402
+cap "cla_top_0/XOR0/vdd" "cla_top_0/XOR0/out" 188.656
+subcap "m1_636_227#" -1016.13
+cap "cla_top_0/XOR1/inp_a" "cla_top_0/XOR1/out" 40.402
+cap "cla_top_0/XOR1/inp_b" "cla_top_0/XOR1/out" 155.865
+cap "cla_top_0/XOR1/vdd" "cla_top_0/XOR1/out" 188.656
+cap "cla_top_0/XOR2/out" "cla_top_0/XOR2/vdd" 198.962
+cap "cla_top_0/XOR2/out" "cla_top_0/XOR2/inp_a" 33.616
+cap "cla_top_0/XOR2/out" "cla_top_0/XOR2/inp_b" 179.567
+subcap "m1_861_370#" -770.213
+cap "cla_top_0/m1_616_n333#" "m1_861_370#" 60.588
+cap "cla_top_0/GND" "m1_861_370#" 67.635
+cap "cla_top_0/vdd" "input" 67.635
+subcap "m1_1067_513#" -43.6275
+cap "cla_top_0/vdd" "input" 67.635
+cap "m1_131_839#" "cla_top_0/vdd" 67.635
+subcap "m1_1067_513#" -35.0295
+subcap "gnd" -239.275
+subcap "out" -242.543
+subcap "input" -9828.72
+subcap "vdd" -219.346
+cap "cla_top_0/PG0/inp_a" "cla_top_0/PG0/a_n89_60#" 2.61
+cap "cla_top_0/PG0/inp_b" "cla_top_0/PG0/a_n89_60#" 94.095
+cap "cla_top_0/PG0/inp_a" "cla_top_0/PG0/inp_b" 94.095
+cap "cla_top_0/PG0/clk" "cla_top_0/PG0/gnd" 26.706
+cap "cla_top_0/PG0/inp_a" "cla_top_0/PG0/clk" 6.472
+cap "cla_top_0/PG1/inp_b" "cla_top_0/PG1/a_n89_60#" 28.998
+cap "cla_top_0/PG1/inp_a" "cla_top_0/PG1/a_n89_60#" 2.61
+cap "cla_top_0/PG1/inp_b" "cla_top_0/PG1/inp_a" 28.998
+cap "cla_top_0/PG1/clk" "cla_top_0/PG1/inp_a" 6.472
+cap "cla_top_0/PG1/inp_b" "cla_top_0/PG1/inp_a" 4.617
+cap "cla_top_0/PG1/inp_b" "cla_top_0/PG1/a_n89_60#" 4.617
+cap "cla_top_0/PG2/inp_a" "cla_top_0/PG2/inp_b" 14.499
+cap "cla_top_0/PG2/inp_a" "cla_top_0/PG2/clk" 6.472
+cap "cla_top_0/PG2/a_n89_60#" "cla_top_0/PG2/inp_a" 2.61
+cap "cla_top_0/PG2/a_n89_60#" "cla_top_0/PG2/inp_b" 14.499
+cap "cla_top_0/PG2/inp_a" "cla_top_0/PG2/inp_b" 57.996
+cap "cla_top_0/PG2/a_n89_60#" "cla_top_0/PG2/inp_b" 20.0979
+cap "cla_top_0/PG3/inp_a" "cla_top_0/PG3/clk" 6.472
+cap "cla_top_0/PG3/inp_a" "cla_top_0/PG3/a_n89_60#" 2.61
+cap "cla_top_0/PG3/inp_a" "cla_top_0/PG3/inp_b" 94.095
+cap "cla_top_0/PG3/a_n89_60#" "cla_top_0/PG3/inp_b" 94.095
+cap "input" "cla_top_0/vdd" 67.635
+subcap "m1_145_803#" -102.145
+cap "cla_top_0/PG0/vdd" "m1_131_839#" 67.635
+cap "dff_cin/Q" "m1_131_839#" 12.96
+cap "m1_134_1088#" "cla_top_0/PG0/G_out" 117.191
+cap "m1_131_839#" "dff_cin/gnd" 60.588
+cap "cla_top_0/PG0/vdd" "m1_134_1088#" 141.15
+cap "cla_top_0/PG0/vdd" "m1_134_964#" 67.635
+cap "m1_306_962#" "cla_top_0/PG1/G_out" 28.998
+cap "m1_308_841#" "cla_top_0/PG1/vdd" 67.635
+cap "m1_306_962#" "cla_top_0/PG1/vdd" 129.936
+cap "m1_306_962#" "cla_top_0/PG1/G_out" 43.497
+cap "m1_306_962#" "cla_top_0/PG1/vdd" 11.526
+cap "m1_306_962#" "cla_top_0/PG1/vdd" -33.939
+subcap "m1_511_806#" -127.96
+cap "m1_501_965#" "cla_top_0/PG2/vdd" 14.419
+cap "m1_501_965#" "cla_top_0/PG2/G_out" 9.819
+cap "cla_top_0/PG2/vdd" "m1_499_842#" 60.588
+cap "m1_501_965#" "cla_top_0/PG2/vdd" 109.145
+cap "m1_501_965#" "cla_top_0/PG2/G_out" 74.74
+subcap "m1_734_807#" -880.465
+cap "cla_top_0/PG3/vdd" "m1_731_843#" 67.635
+cap "m1_730_968#" "cla_top_0/PG3/G_out" 117.191
+cap "m1_730_968#" "cla_top_0/PG3/vdd" 141.15
+cap "dff_cin/node_a" "dff_cin/vdd" 41.238
+cap "dff_cin/node_a" "dff_cin/clk" 2.84217e-14
+cap "dff_cin/clk" "dff_cin/vdd" 31.972
+cap "dff_cin/D" "dff_cin/vdd" 24.12
+subcap "m2_202_827#" -144.954
+subcap "m1_131_839#" -477.064
+cap "a1/vdd" "a1/D" 24.12
+cap "a1/vdd" "a1/clk" 124.269
+cap "a1/vdd" "a1/node_a" 41.238
+subcap "m2_393_828#" -148.748
+subcap "m1_308_841#" -478.49
+subcap "m1_300_892#" -165.285
+cap "a1/vdd" "a1/vdd" 54.8088
+cap "dff_a2/vdd" "a1/vdd" 3.8994
+subcap "m1_499_842#" -938.387
+cap "dff_a2/node_a" "dff_a2/vdd" 32.9904
+cap "input" "dff_a2/vdd" 82.476
+subcap "m1_511_806#" -623.726
+subcap "m1_499_842#" -447.314
+subcap "m1_491_893#" -321.316
+cap "dff_a2/vdd" "dff_a2/vdd" 39.996
+cap "a3/vdd" "a3/node_a" 49.4856
+cap "a3/D" "a3/vdd" 24.12
+cap "a3/vdd" "a3/clk" 24.12
+subcap "m1_734_807#" -1325.57
+subcap "m1_731_843#" -466.292
+cap "dff_a0/node_a" "dff_a0/vdd" 20.619
+cap "dff_a0/node_a" "dff_a0/clk" 53.379
+subcap "m1_134_964#" -433.929
+subcap "m1_306_962#" -1288.47
+cap "b1/node_a" "b1/vdd" 20.619
+subcap "m2_395_952#" -203.826
+subcap "m1_306_962#" -607.953
+subcap "m1_298_1014#" -410.686
+cap "b1/vdd" "dff_b2/node_a" 2.94557
+cap "b1/vdd" "b1/vdd" 40.7562
+subcap "m1_501_965#" -1091.08
+cap "dff_b2/vdd" "dff_b2/node_a" 16.6916
+subcap "m1_514_930#" -128.157
+subcap "m1_501_965#" -489.464
+subcap "m1_493_1017#" -624.575
+cap "dff_b2/Q" "dff_b2/gnd" -7.10543e-15
+cap "b3/clk" "b3/gnd" 1.42109e-14
+subcap "m1_741_932#" -850.316
+subcap "m1_730_968#" -497.471
+cap "dff_a0/vdd" "dff_a0/node_a" 20.619
+cap "dff_a0/vdd" "dff_a0/D" 24.12
+cap "dff_a0/vdd" "dff_a0/vdd" 50.8896
+cap "dff_b0/clk" "dff_b0/node_a" 53.379
+cap "dff_a0/vdd" "dff_a0/clk" 24.12
+subcap "m1_126_1014#" -330.906
+subcap "m1_146_1052#" -3061.74
+subcap "m1_134_1088#" -695.758
+cap "dff_a0/vdd" "dff_a0/vdd" 50.1246
+cap "b1/vdd" "b1/node_a" 20.619
+cap "b1/vdd" "b1/D" 24.12
+cap "b1/vdd" "b1/clk" 24.12
+subcap "m1_298_1014#" -316.834
+cap "b1/vdd" "b1/vdd" 50.1246
+cap "dff_b2/node_a" "b1/vdd" 5.89114
+cap "dff_b2/node_a" "dff_b2/vdd" 47.1291
+cap "dff_b2/vdd" "dff_b2/clk" 24.12
+cap "dff_b2/vdd" "dff_b2/D" 24.12
+subcap "m1_493_1017#" -513.275
+cap "dff_b2/vdd" "dff_b2/vdd" 46.5312
+cap "b3/clk" "b3/vdd" 24.12
+cap "b3/vdd" "b3/vdd" 50.8896
+cap "b3/vdd" "b3/node_a" 41.238
+cap "b3/vdd" "b3/D" 24.12
+cap "dff_b0/clk" "dff_b0/vdd" 24.12
+cap "dff_b0/D" "dff_b0/vdd" 24.12
+cap "dff_b0/vdd" "dff_b0/node_a" 41.238
+cap "dff_b0/vdd" "dff_b0/vdd" 50.8896
+merge "cla_top_0/XOR1/out" "dff_s2/D" -1037.12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -45 -38 -195 -88 -525 -220 0 0 0 0 0 0
+merge "dff_s2/D" "m1_636_227#"
+merge "cla_top_0/PG0/clk" "out" -57.6273 0 0 15 0 0 0 0 0 0 0 0 0 0 0 -9 -20 0 0 0 0 0 0 0 0 0 0
+merge "dff_b0/vdd" "b3/vdd" -725.407 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -292 -263 0 0 0 0 0 0 0 0 0 0
+merge "b3/vdd" "dff_b2/vdd"
+merge "dff_b2/vdd" "b1/vdd"
+merge "b1/vdd" "a3/vdd"
+merge "a3/vdd" "dff_a2/vdd"
+merge "dff_a2/vdd" "a1/vdd"
+merge "a1/vdd" "dff_cout/vdd"
+merge "dff_cout/vdd" "dff_s3/vdd"
+merge "dff_s3/vdd" "m1_886_121#"
+merge "m1_886_121#" "dff_s2/vdd"
+merge "dff_s2/vdd" "m1_716_120#"
+merge "m1_716_120#" "dff_s1/vdd"
+merge "dff_s1/vdd" "m1_551_120#"
+merge "m1_551_120#" "dff_s0/vdd"
+merge "dff_s0/vdd" "load_cout/vdd"
+merge "load_cout/vdd" "load_s3/vdd"
+merge "load_s3/vdd" "load_s2/vdd"
+merge "load_s2/vdd" "load_s1/vdd"
+merge "load_s1/vdd" "load_s0/vdd"
+merge "load_s0/vdd" "cla_top_0/vdd"
+merge "cla_top_0/vdd" "m1_0_n33#"
+merge "m1_0_n33#" "m1_460_n14#"
+merge "m1_460_n14#" "m1_n2_122#"
+merge "m1_n2_122#" "m1_378_119#"
+merge "m1_378_119#" "vdd"
+merge "vdd" "dff_cin/vdd"
+merge "dff_cin/vdd" "m1_3_894#"
+merge "m1_3_894#" "m1_119_890#"
+merge "m1_119_890#" "m1_300_892#"
+merge "m1_300_892#" "m1_491_893#"
+merge "m1_491_893#" "dff_a0/vdd"
+merge "dff_a0/vdd" "m1_0_993#"
+merge "m1_0_993#" "m1_126_1014#"
+merge "m1_126_1014#" "m1_298_1014#"
+merge "m1_298_1014#" "m1_493_1017#"
+merge "dff_cin/Q" "cla_top_0/Cin" -867.21 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -18 -200 -100 -1500 -615 0 0 0 0 0 0
+merge "cla_top_0/Cin" "m1_131_839#"
+merge "dff_b0/clk" "b3/clk" -3767.96 0 0 0 0 0 0 0 0 0 0 -166 -168 0 0 -1513 -864 -320 -287 -3545 -1401 0 0 0 0 0 0
+merge "b3/clk" "dff_b2/clk"
+merge "dff_b2/clk" "b1/clk"
+merge "b1/clk" "dff_a0/clk"
+merge "dff_a0/clk" "a3/clk"
+merge "a3/clk" "dff_a2/clk"
+merge "dff_a2/clk" "a1/clk"
+merge "a1/clk" "dff_cin/clk"
+merge "dff_cin/clk" "dff_cout/clk"
+merge "dff_cout/clk" "dff_s3/clk"
+merge "dff_s3/clk" "dff_s2/clk"
+merge "dff_s2/clk" "dff_s1/clk"
+merge "dff_s1/clk" "dff_s0/clk"
+merge "dff_s0/clk" "input"
+merge "dff_b0/gnd" "cla_top_0/GND" -56.418 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -50 0 0 0 0 0 0 0 0 0 0
+merge "cla_top_0/GND" "load_cout/gnd"
+merge "load_cout/gnd" "load_s3/gnd"
+merge "load_s3/gnd" "load_s2/gnd"
+merge "load_s2/gnd" "load_s1/gnd"
+merge "load_s1/gnd" "load_s0/gnd"
+merge "load_s0/gnd" "m1_419_n83#"
+merge "m1_419_n83#" "m1_450_n83#"
+merge "m1_450_n83#" "m1_771_n83#"
+merge "m1_771_n83#" "dff_cout/gnd"
+merge "dff_cout/gnd" "dff_s3/gnd"
+merge "dff_s3/gnd" "dff_s2/gnd"
+merge "dff_s2/gnd" "dff_s1/gnd"
+merge "dff_s1/gnd" "dff_s0/gnd"
+merge "dff_s0/gnd" "m1_391_32#"
+merge "m1_391_32#" "m1_570_33#"
+merge "m1_570_33#" "m1_731_33#"
+merge "m1_731_33#" "m1_904_34#"
+merge "m1_904_34#" "m1_1074_35#"
+merge "m1_1074_35#" "a3/gnd"
+merge "a3/gnd" "dff_a2/gnd"
+merge "dff_a2/gnd" "a1/gnd"
+merge "a1/gnd" "dff_cin/gnd"
+merge "dff_cin/gnd" "m1_145_803#"
+merge "m1_145_803#" "m1_321_805#"
+merge "m1_321_805#" "m1_511_806#"
+merge "m1_511_806#" "m1_734_807#"
+merge "m1_734_807#" "m1_146_1052#"
+merge "m1_146_1052#" "b3/gnd"
+merge "b3/gnd" "dff_b2/gnd"
+merge "dff_b2/gnd" "b1/gnd"
+merge "b1/gnd" "dff_a0/gnd"
+merge "dff_a0/gnd" "m1_147_927#"
+merge "m1_147_927#" "m1_320_927#"
+merge "m1_320_927#" "m1_514_930#"
+merge "m1_514_930#" "m1_741_932#"
+merge "dff_s3/Q" "load_s3/input" -62.5188 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -52 -46 0 0 0 0 0 0 0 0 0 0
+merge "load_s3/input" "m1_894_67#"
+merge "dff_s2/Q" "load_s2/input" -58.5108 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -52 -42 0 0 0 0 0 0 0 0 0 0
+merge "load_s2/input" "m1_724_67#"
+merge "cla_top_0/XORS0/out" "dff_s0/D" -862.979 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -250 -130 -60 -44 -603 -223 0 0 0 0 0 0
+merge "dff_s0/D" "m1_241_229#"
+merge "b3/D" "b3" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "dff_s1/Q" "load_s1/input" -65.7864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -56 -48 0 0 0 0 0 0 0 0 0 0
+merge "load_s1/input" "m1_559_65#"
+merge "a3/Q" "cla_top_0/PG3/inp_a" -250.496 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -50 -20 -500 -200 0 0 0 0 0 0
+merge "cla_top_0/PG3/inp_a" "m1_731_843#"
+merge "a1/node_a" "m2_202_827#" -138.798 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -26 0 0 0 0 0 0 0 0
+merge "dff_s0/Q" "load_s0/input" -48.402 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -42 0 0 0 0 0 0 0 0 0 0
+merge "load_s0/input" "m1_386_67#"
+merge "b1/D" "b1" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "a1/Q" "cla_top_0/PG1/inp_a" -235.439 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -20 -18 -500 -200 0 0 0 0 0 0
+merge "cla_top_0/PG1/inp_a" "m1_308_841#"
+merge "dff_cin/node_a" "m2_25_825#" -141.876 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40 -26 0 0 0 0 0 0 0 0
+merge "dff_b2/D" "b2" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "dff_a2/Q" "cla_top_0/PG2/inp_a" -256.03 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -15 -18 -5 -24 -400 -200 0 0 0 0 0 0
+merge "cla_top_0/PG2/inp_a" "m1_499_842#"
+merge "dff_cin/D" "cin" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "cla_top_0/ANDOR5/out" "dff_cout/D" -674.194 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -405 -248 -5 -20 -260 -525 0 0 0 0 0 0
+merge "dff_cout/D" "m1_861_370#"
+merge "dff_b0/D" "b0" -25.203 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 -22 0 0 0 0 0 0 0 0 0 0
+merge "dff_a0/Q" "cla_top_0/PG0/inp_a" -336.602 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -25 -20 -1000 -400 0 0 0 0 0 0
+merge "cla_top_0/PG0/inp_a" "m1_134_964#"
+merge "cla_top_0/XOR2/out" "dff_s3/D" -1433.36 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -45 -38 -320 -162 -99 -220 0 0 0 0 0 0
+merge "dff_s3/D" "m1_816_87#"
+merge "dff_b0/Q" "cla_top_0/PG0/inp_b" -749.73 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 -36 -95 -86 -1161 -620 0 0 0 0 0 0
+merge "cla_top_0/PG0/inp_b" "m1_134_1088#"
+merge "b3/node_a" "m2_624_954#" -141.876 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40 -26 0 0 0 0 0 0 0 0
+merge "dff_cout/Q" "load_cout/input" -55.2432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -48 -40 0 0 0 0 0 0 0 0 0 0
+merge "load_cout/input" "m1_1042_n53#"
+merge "cla_top_0/XOR0/out" "dff_s1/D" -531.427 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 0 0 -500 -200 0 0 0 0 0 0
+merge "dff_s1/D" "m1_425_227#"
+merge "b3/Q" "cla_top_0/PG3/inp_b" -597.512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -175 -124 -15 -60 -653 -420 0 0 0 0 0 0
+merge "cla_top_0/PG3/inp_b" "m1_730_968#"
+merge "dff_b2/node_a" "m2_395_952#" -141.876 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40 -26 0 0 0 0 0 0 0 0
+merge "dff_b2/Q" "cla_top_0/PG2/inp_b" -643.305 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -208 -136 -75 -60 -887 -421 0 0 0 0 0 0
+merge "cla_top_0/PG2/inp_b" "m1_501_965#"
+merge "b1/Q" "cla_top_0/PG1/inp_b" -758.708 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 -16 -205 -100 -1025 -420 0 0 0 0 0 0
+merge "cla_top_0/PG1/inp_b" "m1_306_962#"
+merge "cla_top_0/PG0/gnd" "gnd" -37.4244 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -36 -26 0 0 0 0 0 0 0 0 0 0
+merge "cla_top_0/AND32/out" "m1_1067_513#" -151.443 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 -30 -22 -30 -22 0 0 0 0 0 0
+merge "dff_a0/D" "a0" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "dff_a2/node_a" "m2_393_828#" -141.876 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40 -26 0 0 0 0 0 0 0 0
+merge "a3/node_a" "m2_625_829#" -141.876 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40 -26 0 0 0 0 0 0 0 0
+merge "a1/D" "a1" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "dff_a2/D" "a2" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0
+merge "a3/D" "a3" -31.521 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 -22 0 0 0 0 0 0 0 0 0 0

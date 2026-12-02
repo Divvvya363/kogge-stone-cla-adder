@@ -1,0 +1,112 @@
+* SPICE3 file created from dff_magic.ext - technology: scmos
+.include "TSMC_180nm.txt"
+.option scale=0.09u
+.param VDD_VAL      = 1.8
+.param Trf          = 50p
+.param T_setup_test = 100p    ; Swept automatically in .control
+.param T_hold_test  = 100p    ; Swept automatically in .control
+
+* Power & Ground (Gnd is already global node 0; tie extracted 'gnd' rail to 0)
+Vdd  vdd 0 DC {VDD_VAL}
+Vgnd gnd 0 DC 0
+
+* Clock rises at t = 1.0ns
+Vclk clk 0 PULSE(0 {VDD_VAL} 1n {Trf} {Trf} 1n 2n)
+
+* Data rises (1ns - T_setup_test) before clk -> tests SETUP
+* Data falls (1ns + T_hold_test) after clk  -> tests HOLD
+Vd D 0 PWL(0 0  {1n - T_setup_test - Trf/2} 0  {1n - T_setup_test + Trf/2} {VDD_VAL}
++          {1n + T_hold_test - Trf/2} {VDD_VAL}  {1n + T_hold_test + Trf/2} 0)
+
+* External output load capacitance (15fF)
+Cq Q 0 15f
+M1000 gnd node_b a_38_n42# Gnd CMOSN w=8 l=2
++  ad=120 pd=72 as=80 ps=36
+M1001 a_n3_n42# clk gnd Gnd CMOSN w=8 l=2
++  ad=80 pd=36 as=0 ps=0
+M1002 Q Qb gnd Gnd CMOSN w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+M1003 gnd D node_a Gnd CMOSN w=4 l=2
++  ad=0 pd=0 as=20 ps=18
+M1004 vdd D a_n27_19# vdd CMOSP w=16 l=2
++  ad=200 pd=88 as=160 ps=52
+M1005 vdd node_b Qb vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1006 a_n27_19# clk node_a vdd CMOSP w=16 l=2
++  ad=0 pd=0 as=80 ps=42
+M1007 Q Qb vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1008 node_b clk vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1009 node_b node_a a_n3_n42# Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1010 a_38_n42# clk Qb Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+C0 node_b node_a 0.07fF
+C1 node_b clk 0.27fF
+C2 Qb vdd 0.10fF
+C3 gnd node_a 0.03fF
+C4 Qb clk 0.14fF
+C5 Q gnd 0.03fF
+C6 Qb Q 0.07fF
+C7 node_b gnd 0.03fF
+C8 Qb node_b 0.22fF
+C9 vdd node_a 0.04fF
+C10 vdd clk 0.14fF
+C11 vdd D 0.07fF
+C12 vdd Q 0.11fF
+C13 vdd node_b 0.10fF
+C14 Qb gnd 0.03fF
+C15 clk node_a 0.19fF
+C16 D node_a 0.01fF
+C17 D clk 0.05fF
+C18 gnd Gnd 0.33fF
+C19 Qb Gnd 0.23fF
+C20 node_b Gnd 1.05fF
+C21 node_a Gnd 0.84fF
+C22 D Gnd 0.40fF
+C23 clk Gnd 1.61fF
+C24 vdd Gnd 2.56fF
+
+
+.tran 1p 2.0n
+
+.measure tran t_d_to_clk   TRIG v(D)   VAL={VDD_VAL/2} RISE=1 TARG v(clk) VAL={VDD_VAL/2} RISE=1
+.measure tran t_clk_to_d   TRIG v(clk) VAL={VDD_VAL/2} RISE=1 TARG v(D)   VAL={VDD_VAL/2} FALL=1
+.measure tran t_clk_to_q   TRIG v(clk) VAL={VDD_VAL/2} RISE=1 TARG v(Q)   VAL={VDD_VAL/2} RISE=1
+.measure tran Vq_latched   FIND v(Q)   AT=1.5n
+
+.control
+  echo "=========================================="
+  echo "1. NOMINAL BASELINE (T_setup=200p, T_hold=200p)"
+  echo "=========================================="
+  alterparam T_setup_test = 200p
+  alterparam T_hold_test  = 200p
+  reset
+  run
+
+  echo "=========================================="
+  echo "2. SETUP TIME SWEEP (T_hold fixed at 200p)"
+  echo "=========================================="
+  foreach ts 80p 50p 30p 20p 15p 10p 5p 0p -5p
+    echo "--- Testing T_setup = $ts ---"
+    alterparam T_setup_test = $ts
+    alterparam T_hold_test  = 200p
+    reset
+    run
+  end
+
+  echo "=========================================="
+  echo "3. HOLD TIME SWEEP (T_setup fixed at 200p)"
+  echo "=========================================="
+  foreach th 60p 40p 30p 25p 20p 15p 10p 5p
+    echo "--- Testing T_hold = $th ---"
+    alterparam T_setup_test = 200p
+    alterparam T_hold_test  = $th
+    reset
+    run
+  end
+
+  plot v(clk) v(D)+2 v(Q)+4 xlabel "time (s)" ylabel "V (offset)" title "Post-Layout TSPC DFF Timing"
+.endc
+.end

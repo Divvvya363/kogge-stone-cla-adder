@@ -1,0 +1,50 @@
+timestamp 1795029788
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+node "a_38_n42#" 8 0 38 -42 ndif 80 36 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_n3_n42#" 8 0 -3 -42 ndif 80 36 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "gnd" 61 404.876 -15 -42 ndif 120 72 0 0 0 0 0 0 0 0 0 0 0 0 540 278 0 0 0 0 0 0 0 0 0 0
+node "Q" 22 174.664 62 -42 ndif 20 18 40 26 0 0 0 0 0 0 0 0 0 0 276 146 0 0 0 0 0 0 0 0 0 0
+node "Qb" 309 918.97 31 -42 ndc 40 26 40 26 0 0 0 0 0 0 177 166 0 0 347 196 165 76 0 0 0 0 0 0 0 0
+node "node_b" 310 1050.8 -3 19 pdif 40 26 40 26 0 0 0 0 0 0 177 166 0 0 331 188 250 110 0 0 0 0 0 0 0 0
+node "a_n27_19#" 12 0 -27 19 pdif 0 0 160 52 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "node_a" 109 843.244 -34 19 pdc 20 18 80 42 0 0 0 0 0 0 67 56 0 0 363 204 250 110 0 0 0 0 0 0 0 0
+node "D" 319 403.974 -17 -46 p 0 0 0 0 0 0 0 0 0 0 195 184 0 0 55 32 0 0 0 0 0 0 0 0 0 0
+node "clk" 654 1613.65 -29 -17 p 0 0 0 0 0 0 0 0 0 0 399 372 0 0 75 60 430 182 0 0 0 0 0 0 0 0
+node "vdd" 3690 3544.48 -40 13 nw 20 18 200 88 3510 294 0 0 0 0 0 0 0 0 472 242 0 0 0 0 0 0 0 0 0 0
+cap "clk" "vdd" 141.16
+cap "node_a" "node_b" 68.73
+cap "gnd" "node_b" 27.492
+cap "vdd" "D" 70.58
+cap "node_b" "Qb" 221.896
+cap "clk" "D" 51.796
+cap "node_a" "vdd" 39.6456
+cap "vdd" "Qb" 96.3996
+cap "node_a" "clk" 194.578
+cap "clk" "Qb" 137.952
+cap "node_a" "D" 6.472
+cap "gnd" "node_a" 27.492
+cap "vdd" "Q" 114.106
+cap "gnd" "Qb" 27.492
+cap "gnd" "Q" 27.492
+cap "Q" "Qb" 68.73
+cap "vdd" "node_b" 96.3996
+cap "clk" "node_b" 266.369
+fet nfet 60 -42 61 -41 8 12 "Gnd!" "Qb" 4 0 "gnd" 4 0 "Q" 4 0
+fet nfet 48 -42 49 -41 16 20 "Gnd!" "node_b" 4 0 "a_38_n42#" 8 0 "gnd" 8 0
+fet nfet 36 -42 37 -41 16 20 "Gnd!" "clk" 4 0 "Qb" 8 0 "a_38_n42#" 8 0
+fet nfet 7 -42 8 -41 16 20 "Gnd!" "node_a" 4 0 "a_n3_n42#" 8 0 "node_b" 8 0
+fet nfet -5 -42 -4 -41 16 20 "Gnd!" "clk" 4 0 "gnd" 8 0 "a_n3_n42#" 8 0
+fet nfet -17 -42 -16 -41 8 12 "Gnd!" "D" 4 0 "node_a" 4 0 "gnd" 4 0
+fet pfet 60 19 61 20 16 20 "vdd" "Qb" 4 0 "vdd" 8 0 "Q" 8 0
+fet pfet 48 19 49 20 16 20 "vdd" "node_b" 4 0 "Qb" 8 0 "vdd" 8 0
+fet pfet -5 19 -4 20 16 20 "vdd" "clk" 4 0 "vdd" 8 0 "node_b" 8 0
+fet pfet -17 19 -16 20 32 36 "vdd" "D" 4 0 "a_n27_19#" 16 0 "vdd" 16 0
+fet pfet -29 19 -28 20 32 36 "vdd" "clk" 4 0 "node_a" 16 0 "a_n27_19#" 16 0
+subcap "gnd" -75.8952
+subcap "Q" -349.04
+subcap "Qb" -689.275
+subcap "vdd" -989.466

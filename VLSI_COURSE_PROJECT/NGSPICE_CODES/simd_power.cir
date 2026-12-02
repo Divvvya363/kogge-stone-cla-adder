@@ -1,0 +1,38 @@
+
+.include TSMC_180nm.txt
+.include simd_magic.spice
+.param MODE=1
+.param T=3n  TRF=50p         
+.option rshunt=1e9
+
+Vdd  CLA1/vdd 0 1.8
+Vss  CLA1/gnd 0 0
+Vclk clk 0 PULSE(0 1.8 0 {TRF} {TRF} {T/2-TRF} {T})
+Vsm  simd_mode 0 {1.8*MODE}
+
+Va0 CLA0/a0 0 PULSE(0 1.8 {0.75*T} {TRF} {TRF} {1*T} {2*T})
+Va1 CLA0/a1 0 PULSE(0 1.8 {0.75*T} {TRF} {TRF} {2*T} {4*T})
+Va2 CLA0/a2 0 PULSE(0 1.8 {0.75*T} {TRF} {TRF} {3*T} {6*T})
+Va3 CLA0/a3 0 PULSE(0 1.8 {0.75*T} {TRF} {TRF} {4*T} {8*T})
+Va4 CLA1/a0 0 PULSE(0 1.8 {1.75*T} {TRF} {TRF} {1*T} {2*T})
+Va5 CLA1/a1 0 PULSE(0 1.8 {1.75*T} {TRF} {TRF} {2*T} {4*T})
+Va6 CLA1/a2 0 PULSE(0 1.8 {1.75*T} {TRF} {TRF} {3*T} {6*T})
+Va7 CLA1/a3 0 PULSE(0 1.8 {1.75*T} {TRF} {TRF} {4*T} {8*T})
+Vb0 CLA0/b0 0 PULSE(1.8 0 {0.75*T} {TRF} {TRF} {2*T} {4*T})
+Vb1 CLA0/b1 0 PULSE(1.8 0 {0.75*T} {TRF} {TRF} {1*T} {2*T})
+Vb2 CLA0/b2 0 PULSE(1.8 0 {0.75*T} {TRF} {TRF} {4*T} {8*T})
+Vb3 CLA0/b3 0 PULSE(1.8 0 {0.75*T} {TRF} {TRF} {3*T} {6*T})
+Vb4 CLA1/b0 0 PULSE(1.8 0 {1.75*T} {TRF} {TRF} {2*T} {4*T})
+Vb5 CLA1/b1 0 PULSE(1.8 0 {1.75*T} {TRF} {TRF} {1*T} {2*T})
+Vb6 CLA1/b2 0 PULSE(1.8 0 {1.75*T} {TRF} {TRF} {4*T} {8*T})
+Vb7 CLA1/b3 0 PULSE(1.8 0 {1.75*T} {TRF} {TRF} {3*T} {6*T})
+Vcin CLA0/cin 0 PULSE(0 1.8 {0.75*T} {TRF} {TRF} {1*T} {2*T})
+
+.tran 2p {13*T}
+.meas tran Iavg AVG i(Vdd) FROM={3*T} TO={13*T}
+.meas tran Pavg PARAM='-1.8*Iavg'
+
+.control
+run
+.endc
+.end

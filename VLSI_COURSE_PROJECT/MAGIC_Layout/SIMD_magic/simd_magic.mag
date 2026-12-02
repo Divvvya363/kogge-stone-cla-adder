@@ -1,0 +1,57 @@
+magic
+tech scmos
+timestamp 1796147374
+<< metal1 >>
+rect -28 115 -19 153
+rect -28 106 -20 115
+rect -28 62 -19 106
+rect -27 -93 -19 62
+rect 853 -79 874 -75
+rect 853 -93 858 -79
+rect -27 -97 858 -93
+rect -27 -227 -20 -97
+rect 1075 -153 1080 95
+rect 925 -157 1080 -153
+rect 1075 -178 1080 -157
+rect 1069 -184 1080 -178
+rect 1069 -317 1075 -184
+<< m2contact >>
+rect 922 -106 927 -101
+<< pm12contact >>
+rect 880 -116 885 -111
+<< metal2 >>
+rect 927 -106 988 -101
+rect 897 -136 966 -131
+rect 158 -172 988 -167
+rect 114 -539 153 -534
+<< m3contact >>
+rect 988 -106 993 -101
+rect 966 -136 971 -131
+rect 153 -172 158 -167
+rect 988 -172 993 -167
+rect 109 -539 114 -534
+rect 153 -539 158 -534
+<< m123contact >>
+rect 966 262 971 268
+rect -4 189 5 194
+<< metal3 >>
+rect -4 -282 2 189
+rect 966 -131 971 262
+rect 988 -167 993 -106
+rect 153 -534 158 -172
+use cla_full_one  CLA1
+timestamp 1796147215
+transform 1 0 90 0 1 -1524
+box -118 66 992 1303
+use cla_full  CLA0
+timestamp 1796146970
+transform 1 0 -23 0 1 174
+box -2 -85 1108 1148
+use carry_gate  carry_gate_0
+timestamp 1796133457
+transform 1 0 857 0 1 -129
+box 6 -28 75 61
+<< labels >>
+rlabel metal1 880 -116 885 -111 1 simd_mode
+rlabel metal3 -4 -282 1 -277 1 clk
+<< end >>

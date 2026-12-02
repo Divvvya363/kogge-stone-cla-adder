@@ -1,0 +1,42 @@
+* SPICE3 file created from and_or_magic.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_n8_16# inp_b a_4_n42# Gnd nfet w=12 l=2
++  ad=90 pd=44 as=120 ps=44
+M1001 a_4_n42# inp_a a_n8_n42# Gnd nfet w=12 l=2
++  ad=0 pd=0 as=150 ps=66
+M1002 a_n8_n42# inp_c a_n8_16# Gnd nfet w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 out a_n8_16# vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=80 ps=62
+M1004 a_n8_16# clk vdd vdd pfet w=4 l=2
++  ad=40 pd=36 as=0 ps=0
+M1005 out a_n8_16# gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=80 ps=52
+M1006 vdd out a_n8_16# vdd pfet w=4 l=4
++  ad=0 pd=0 as=0 ps=0
+M1007 a_n8_n42# clk gnd Gnd nfet w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_n8_n42# gnd 0.49fF
+C1 vdd out 0.22fF
+C2 a_n8_16# inp_b 0.03fF
+C3 clk inp_b 0.01fF
+C4 vdd a_n8_16# 0.21fF
+C5 a_n8_16# out 0.12fF
+C6 clk inp_a 0.05fF
+C7 a_n8_n42# a_n8_16# 0.06fF
+C8 a_n8_n42# inp_c 0.05fF
+C9 clk vdd 0.06fF
+C10 inp_b inp_a 0.09fF
+C11 inp_c a_n8_16# 0.07fF
+C12 out gnd 0.04fF
+C13 inp_c Gnd 0.29fF
+C14 a_n8_n42# Gnd 0.16fF
+C15 gnd Gnd 0.36fF
+C16 inp_b Gnd 0.45fF
+C17 inp_a Gnd 0.39fF
+C18 out Gnd 0.76fF
+C19 clk Gnd 0.40fF
+C20 a_n8_16# Gnd 1.27fF
+C21 vdd Gnd 2.29fF

@@ -1,0 +1,43 @@
+magic
+tech scmos
+timestamp 1796187848
+<< error_s >>
+rect 24 1647 33 1652
+<< metal1 >>
+rect 0 1573 9 1611
+rect 0 1564 8 1573
+rect 0 1520 9 1564
+rect 1 1365 9 1520
+rect 1 1361 69 1365
+rect 1 1231 8 1361
+rect 1103 1305 1108 1553
+rect 1102 1301 1108 1305
+rect 1103 1280 1108 1301
+rect 1097 1274 1108 1280
+rect 1097 1141 1103 1274
+<< metal2 >>
+rect 186 1286 994 1291
+rect 142 919 181 924
+<< m3contact >>
+rect 181 1286 186 1291
+rect 994 1286 999 1291
+rect 137 919 142 924
+rect 181 919 186 924
+<< m123contact >>
+rect 994 1720 999 1726
+rect 24 1647 33 1652
+<< metal3 >>
+rect 24 1176 30 1647
+rect 994 1291 999 1720
+rect 181 924 186 1286
+use cla_full  CLA0
+timestamp 1796146970
+transform 1 0 5 0 1 1632
+box -2 -85 1108 1148
+use cla_full_one  CLA1
+timestamp 1796147215
+transform 1 0 118 0 1 -66
+box -118 66 992 1303
+<< labels >>
+rlabel metal3 24 1176 29 1181 1 clk
+<< end >>

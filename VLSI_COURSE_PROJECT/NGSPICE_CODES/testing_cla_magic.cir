@@ -1,0 +1,46 @@
+
+.include "TSMC_180nm.txt"
+.include "cla_full.spice"
+
+.param VDD_VAL = 1.8
+.param Tclk    = 1.5n           
+.param Thalf   = {Tclk/2}
+.param Trf     = 50p
+
+Vdd  b3/vdd 0 DC {VDD_VAL}
+Vgnd b3/gnd 0 DC 0
+Vsub Gnd    0 DC 0
+
+Vclk b3/clk 0 PULSE(0 {VDD_VAL} 1n {Trf} {Trf} {Thalf-Trf} {Tclk})
+
+Va0 a0 0 PWL(0 0 {0.8n+Tclk} 0 {0.8n+Tclk+Trf} {VDD_VAL} {0.8n+5*Tclk} {VDD_VAL} {0.8n+5*Tclk+Trf} 0)
+Va1 a1 0 PWL(0 0 {0.8n+Tclk} 0 {0.8n+Tclk+Trf} {VDD_VAL})
+Va2 a2 0 PWL(0 0 {0.8n+Tclk} 0 {0.8n+Tclk+Trf} {VDD_VAL} {0.8n+5*Tclk} {VDD_VAL} {0.8n+5*Tclk+Trf} 0)
+Va3 a3 0 PWL(0 0 {0.8n+Tclk} 0 {0.8n+Tclk+Trf} {VDD_VAL})
+
+Vb0 b0 0 PWL(0 0 {0.8n+4*Tclk} 0 {0.8n+4*Tclk+Trf} {VDD_VAL})
+Vb1 b1 0 PWL(0 0 {0.8n+4*Tclk} 0 {0.8n+4*Tclk+Trf} {VDD_VAL} {0.8n+5*Tclk} {VDD_VAL} {0.8n+5*Tclk+Trf} 0)
+Vb2 b2 0 PWL(0 0 {0.8n+4*Tclk} 0 {0.8n+4*Tclk+Trf} {VDD_VAL})
+Vb3 b3 0 PWL(0 0 {0.8n+4*Tclk} 0 {0.8n+4*Tclk+Trf} {VDD_VAL} {0.8n+5*Tclk} {VDD_VAL} {0.8n+5*Tclk+Trf} 0)
+
+Vcin cin 0 PWL(0 0 {0.8n+2*Tclk} 0 {0.8n+2*Tclk+Trf} {VDD_VAL} {0.8n+3*Tclk} {VDD_VAL} {0.8n+3*Tclk+Trf} 0 {0.8n+4*Tclk} 0 {0.8n+4*Tclk+Trf} {VDD_VAL} {0.8n+5*Tclk} {VDD_VAL} {0.8n+5*Tclk+Trf} 0)
+
+.tran 10p {1n+7*Tclk}
+
+.measure tran t_eval_to_cout TRIG v(b3/clk) VAL={VDD_VAL/2} FALL=3
++  TARG v(dff_cout/D) VAL={VDD_VAL/2} RISE=1 TD={1n+2.4*Tclk}
+.measure tran t_eval_to_s3   TRIG v(b3/clk) VAL={VDD_VAL/2} FALL=3
++  TARG v(dff_s3/D)   VAL={VDD_VAL/2} FALL=1 TD={1n+2.4*Tclk}
+
+.measure tran t_clk_to_q     TRIG v(b3/clk) VAL={VDD_VAL/2} RISE=4
++  TARG v(dff_cout/Q) VAL={VDD_VAL/2} RISE=1 TD={1n+2.9*Tclk}
+
+* --- PASS/FAIL: 15+0+1 = 10000 -> expect cout_Q = 1.8 V, s3_Q = 0 V ---
+.measure tran cout_Q FIND v(dff_cout/Q) AT={1n+3.4*Tclk}
+.measure tran s3_Q   FIND v(dff_s3/Q)   AT={1n+3.4*Tclk}
+
+.control
+  run
+  plot v(b3/clk) v(cin)+2 v(dff_cout/D)+4 v(dff_cout/Q)+6 v(dff_s3/D)+8 v(dff_s3/Q)+10
+.endc
+.end

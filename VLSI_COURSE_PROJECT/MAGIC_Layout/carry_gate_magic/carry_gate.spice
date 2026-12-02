@@ -1,0 +1,40 @@
+* SPICE3 file created from carry_gate.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 cin1 a_35_36# gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=80 ps=54
+M1001 vdd simd simd_b vdd pfet w=8 l=2
++  ad=200 pd=82 as=40 ps=26
+M1002 a_35_36# simd_b vdd vdd pfet w=8 l=2
++  ad=80 pd=36 as=0 ps=0
+M1003 cin1 a_35_36# vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1004 vdd cout0 a_35_36# vdd pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 gnd simd simd_b Gnd nfet w=4 l=2
++  ad=0 pd=0 as=20 ps=18
+M1006 a_35_n18# simd_b gnd Gnd nfet w=8 l=2
++  ad=80 pd=36 as=0 ps=0
+M1007 a_35_36# cout0 a_35_n18# Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 simd simd_b 0.15fF
+C1 cin1 gnd 0.07fF
+C2 vdd cin1 0.06fF
+C3 cout0 simd_b 0.02fF
+C4 gnd simd_b 0.03fF
+C5 vdd simd_b 0.12fF
+C6 cout0 a_35_36# 0.08fF
+C7 a_35_36# gnd 0.06fF
+C8 vdd a_35_36# 0.20fF
+C9 vdd simd 0.06fF
+C10 a_35_36# cin1 0.07fF
+C11 vdd cout0 0.06fF
+C12 a_35_36# simd_b 0.07fF
+C13 gnd Gnd 0.23fF
+C14 cin1 Gnd 0.16fF
+C15 a_35_36# Gnd 0.75fF
+C16 cout0 Gnd 0.40fF
+C17 simd_b Gnd 0.78fF
+C18 simd Gnd 0.42fF
+C19 vdd Gnd 1.53fF

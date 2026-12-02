@@ -1,0 +1,39 @@
+
+.include TSMC_180nm.txt
+.include simd_magic.spice
+.param MODE=1
+.param T=3n  TRF=50p
+.option rshunt=1e9
+
+Vdd  CLA1/vdd 0 1.8
+Vss  CLA1/gnd 0 0
+Vclk clk 0 PULSE(0 1.8 0 {TRF} {TRF} {T/2-TRF} {T})
+Vsm  simd_mode 0 {1.8*MODE}
+
+Va0 CLA0/a0 0 1.8
+Va1 CLA0/a1 0 1.8
+Va2 CLA0/a2 0 1.8
+Va3 CLA0/a3 0 1.8
+Va4 CLA1/a0 0 1.8
+Va5 CLA1/a1 0 1.8
+Va6 CLA1/a2 0 1.8
+Va7 CLA1/a3 0 1.8
+Vb0 CLA0/b0 0 0
+Vb1 CLA0/b1 0 0
+Vb2 CLA0/b2 0 0
+Vb3 CLA0/b3 0 0
+Vb4 CLA1/b0 0 0
+Vb5 CLA1/b1 0 0
+Vb6 CLA1/b2 0 0
+Vb7 CLA1/b3 0 0
+Vcin CLA0/cin 0 PWL(0 0 {1.75*T} 0 {1.75*T+TRF} 1.8)
+.tran 2p {4*T}
+.meas tran tpd_S7 TRIG v(clk) VAL=0.9 FALL=1 TD={2.4*T} TARG v(CLA1/dff_s3/D) VAL=0.9 FALL=1 TD={2.5*T}
+.meas tran tpd_S3 TRIG v(clk) VAL=0.9 FALL=1 TD={2.4*T} TARG v(CLA0/dff_s3/D) VAL=0.9 FALL=1 TD={2.5*T}
+.meas tran S7_Q FIND v(CLA1/dff_s3/Q) AT={3.4*T}
+.control
+
+run
+plot v(clk) v(CLA0/dff_cin/Q)+2 v(carry_gate_0/cin1)+4 v(CLA1/dff_s3/D)+6
+.endc
+.end

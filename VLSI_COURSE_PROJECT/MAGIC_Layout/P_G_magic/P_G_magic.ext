@@ -1,0 +1,64 @@
+timestamp 1795025202
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+node "P_out" 27 128.177 42 -3 ndif 40 28 80 36 0 0 0 0 0 0 0 0 0 0 224 120 0 0 0 0 0 0 0 0 0 0
+node "a_n1_n3#" 122 865.32 -1 -3 ndif 40 36 40 26 0 0 0 0 0 0 53 48 0 0 323 184 280 122 0 0 0 0 0 0 0 0
+node "a_n77_n5#" 8 0 -77 -5 ndif 120 44 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_n89_n5#" 8 8.016 -89 -5 ndif 120 44 0 0 0 0 0 0 0 0 0 0 0 0 48 32 0 0 0 0 0 0 0 0 0 0
+node "gnd" 71 657.706 -96 -5 ndc 100 70 0 0 0 0 0 0 0 0 0 0 0 0 944 404 0 0 0 0 0 0 0 0 0 0
+equiv "gnd" "gnd"
+node "inp_b" 364 1925.43 -71 10 pc 20 18 40 26 0 0 0 0 0 0 213 198 0 0 357 206 695 288 0 0 0 0 0 0 0 0
+equiv "inp_b" "inp_b"
+node "inp_a" 481 2009.56 -83 10 pc 0 0 40 26 0 0 0 0 0 0 288 268 0 0 268 164 715 296 0 0 0 0 0 0 0 0
+node "G_out" 76 753.857 -79 44 p 20 18 40 26 0 0 0 0 0 0 121 66 0 0 310 170 215 96 0 0 0 0 0 0 0 0
+node "clk" 289 361.182 -95 10 pc 0 0 0 0 0 0 0 0 0 0 166 162 0 0 36 26 0 0 0 0 0 0 0 0 0 0
+node "a_n89_60#" 341 1112.09 -89 60 pdif 60 34 40 28 0 0 0 0 0 0 187 176 0 0 331 188 240 106 0 0 0 0 0 0 0 0
+node "vdd" 7361 5025.82 -102 54 nw 46 38 120 88 4892 440 0 0 0 0 0 0 0 0 1178 476 0 0 0 0 0 0 0 0 0 0
+equiv "vdd" "vdd"
+cap "clk" "gnd" 54.984
+cap "gnd" "a_n1_n3#" 88.3671
+cap "inp_a" "P_out" 416.309
+cap "gnd" "a_n89_n5#" 32.9904
+cap "P_out" "vdd" 51.1056
+cap "inp_b" "inp_a" 514.295
+cap "P_out" "gnd" 23.5646
+cap "P_out" "a_n1_n3#" 313.214
+cap "inp_b" "G_out" 96.714
+cap "inp_b" "vdd" 107.22
+cap "inp_b" "a_n89_60#" 216.1
+cap "inp_b" "gnd" 5.89114
+cap "inp_b" "a_n1_n3#" 314.961
+cap "inp_a" "G_out" 96.714
+cap "inp_a" "vdd" 200.282
+cap "inp_a" "a_n89_60#" 267.094
+cap "G_out" "vdd" 240.498
+cap "clk" "inp_a" 56.346
+cap "inp_a" "a_n1_n3#" 165.444
+cap "a_n89_60#" "G_out" 148.282
+cap "inp_a" "a_n89_n5#" 54.984
+cap "a_n89_60#" "vdd" 147.052
+cap "inp_b" "P_out" 165.444
+cap "gnd" "G_out" 41.238
+cap "clk" "vdd" 64.77
+cap "a_n1_n3#" "vdd" 141.598
+cap "a_n89_60#" "gnd" 32.9904
+fet nfet 52 -3 53 -2 8 12 "Gnd!" "a_n1_n3#" 4 0 "P_out" 4 0 "inp_b" 4 0
+fet nfet 40 -3 41 -2 8 12 "Gnd!" "inp_b" 4 0 "a_n1_n3#" 4 0 "P_out" 4 0
+fet nfet -3 -3 -2 -2 8 12 "Gnd!" "inp_a" 4 0 "gnd" 4 0 "a_n1_n3#" 4 0
+fet nfet -40 -1 -39 0 8 12 "Gnd!" "a_n89_60#" 4 0 "gnd" 4 0 "G_out" 4 0
+fet pfet 52 45 53 46 16 20 "vdd" "inp_a" 4 0 "P_out" 8 0 "inp_b" 8 0
+fet pfet 40 45 41 46 16 20 "vdd" "inp_b" 4 0 "inp_a" 8 0 "P_out" 8 0
+fet pfet -3 45 -2 46 16 20 "vdd" "inp_a" 4 0 "vdd" 8 0 "a_n1_n3#" 8 0
+fet nfet -67 -5 -66 -4 24 28 "Gnd!" "inp_b" 4 0 "a_n77_n5#" 12 0 "a_n89_60#" 12 0
+fet nfet -79 -5 -78 -4 24 28 "Gnd!" "inp_a" 4 0 "a_n89_n5#" 12 0 "a_n77_n5#" 12 0
+fet nfet -91 -5 -90 -4 24 28 "Gnd!" "clk" 4 0 "gnd" 12 0 "a_n89_n5#" 12 0
+fet pfet -40 61 -39 62 16 20 "vdd" "a_n89_60#" 4 0 "vdd" 8 0 "G_out" 8 0
+fet pfet -79 60 -78 61 16 16 "vdd" "G_out" 8 0 "a_n89_60#" 4 0 "vdd" 4 0
+fet pfet -91 60 -90 61 8 12 "vdd" "clk" 4 0 "vdd" 4 0 "a_n89_60#" 4 0
+subcap "a_n1_n3#" -907.627
+subcap "gnd" -212.853
+subcap "inp_b" -1060.59
+subcap "inp_a" -798.69

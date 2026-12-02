@@ -1,0 +1,33 @@
+timestamp 1795024417
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+node "gnd" 10 302.08 -49 -15 ndc 20 18 0 0 0 0 0 0 0 0 0 0 0 0 414 180 0 0 0 0 0 0 0 0 0 0
+node "out" 27 128.177 1 -15 ndif 40 28 80 36 0 0 0 0 0 0 0 0 0 0 224 120 0 0 0 0 0 0 0 0 0 0
+node "a_n42_n15#" 122 865.32 -42 -15 ndif 40 36 40 26 0 0 0 0 0 0 53 48 0 0 323 184 280 122 0 0 0 0 0 0 0 0
+node "inp_b" 258 1198.78 -6 6 pm12c 20 18 40 26 0 0 0 0 0 0 151 140 0 0 284 162 385 164 0 0 0 0 0 0 0 0
+node "inp_a" 374 1054.77 -49 15 pm12c 0 0 40 26 0 0 0 0 0 0 226 210 0 0 184 112 320 138 0 0 0 0 0 0 0 0
+node "vdd" 3178 3073.46 -58 27 nw 16 16 40 26 3060 264 0 0 0 0 0 0 0 0 434 166 0 0 0 0 0 0 0 0 0 0
+cap "inp_b" "gnd" 5.89114
+cap "inp_b" "inp_a" 283.079
+cap "inp_b" "out" 165.444
+cap "inp_b" "a_n42_n15#" 314.961
+cap "inp_b" "vdd" 107.22
+cap "gnd" "out" 23.5646
+cap "a_n42_n15#" "gnd" 88.3671
+cap "inp_a" "out" 416.309
+cap "inp_a" "a_n42_n15#" 165.444
+cap "inp_a" "vdd" 200.282
+cap "a_n42_n15#" "out" 313.214
+cap "vdd" "out" 51.1056
+cap "a_n42_n15#" "vdd" 141.598
+fet nfet 11 -15 12 -14 8 12 "Gnd!" "a_n42_n15#" 4 0 "out" 4 0 "inp_b" 4 0
+fet nfet -1 -15 0 -14 8 12 "Gnd!" "inp_b" 4 0 "a_n42_n15#" 4 0 "out" 4 0
+fet nfet -44 -15 -43 -14 8 12 "Gnd!" "inp_a" 4 0 "gnd" 4 0 "a_n42_n15#" 4 0
+fet pfet 11 33 12 34 16 20 "vdd" "inp_a" 4 0 "out" 8 0 "inp_b" 8 0
+fet pfet -1 33 0 34 16 20 "vdd" "inp_b" 4 0 "inp_a" 8 0 "out" 8 0
+fet pfet -44 33 -43 34 16 20 "vdd" "inp_a" 4 0 "vdd" 8 0 "a_n42_n15#" 8 0
+subcap "inp_b" -204.344
+subcap "vdd" -1103.99

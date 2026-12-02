@@ -1,0 +1,35 @@
+* SPICE3 file created from xor.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_n42_n15# inp_a gnd Gnd nfet w=4 l=2
++  ad=40 pd=36 as=20 ps=18
+M1001 inp_b inp_a out vdd pfet w=8 l=2
++  ad=40 pd=26 as=80 ps=36
+M1002 a_n42_n15# inp_a vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1003 out inp_b a_n42_n15# Gnd nfet w=4 l=2
++  ad=40 pd=28 as=0 ps=0
+M1004 inp_b a_n42_n15# out Gnd nfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+M1005 out inp_b inp_a vdd pfet w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+C0 a_n42_n15# out 0.31fF
+C1 vdd a_n42_n15# 0.14fF
+C2 gnd out 0.02fF
+C3 gnd a_n42_n15# 0.09fF
+C4 out inp_a 0.42fF
+C5 vdd inp_a 0.20fF
+C6 a_n42_n15# inp_a 0.17fF
+C7 out inp_b 0.17fF
+C8 vdd inp_b 0.11fF
+C9 a_n42_n15# inp_b 0.31fF
+C10 gnd inp_b 0.01fF
+C11 inp_b inp_a 0.28fF
+C12 vdd out 0.05fF
+C13 gnd Gnd 0.30fF
+C14 out Gnd 0.13fF
+C15 a_n42_n15# Gnd 0.87fF
+C16 inp_b Gnd 0.99fF
+C17 inp_a Gnd 1.05fF
+C18 vdd Gnd 1.97fF
